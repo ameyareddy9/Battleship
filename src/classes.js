@@ -61,7 +61,31 @@ export class Gameboard {
             this.#ships.every((ship) => ship.isSunk())
         );
     }
+
+    getCell(x, y) {
+        const cell = this.#grid[x][y];
+        return { isHit: cell.isHit, hasShip: cell.ship !== null };
+    }
 }
+
+export class Player {
+    constructor(type = "real") {
+        this.type = type;
+        this.gameboard = new Gameboard();
+    }
+
+    randomAttack(enemyBoard) {
+        let x, y;
+        do {
+            x = Math.floor(Math.random() * 10);
+            y = Math.floor(Math.random() * 10);
+        } while (enemyBoard.getCell(x, y).isHit);
+
+        enemyBoard.receiveAttack(x, y);
+        return { x, y };
+    }
+}
+
 
 
 
