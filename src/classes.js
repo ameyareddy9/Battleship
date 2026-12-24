@@ -5,7 +5,6 @@ export class Ship {
     #hits = 0;
 
     hit() {
-        if (this.isSunk()) return;
         this.#hits = this.#hits + 1;
     }
 
@@ -13,3 +12,56 @@ export class Ship {
         return this.#hits === this.length;
     }
 }
+
+export class Gameboard {
+    #grid = Array.from({ length: 10 }, () =>
+        Array.from({ length: 10 }, () => ({ ship: null, isHit: false }))
+    );
+    #ships = [];
+
+    place(ship, x, y, direction) {
+        const dx = direction === "down" ? 1 : 0;
+        const dy = direction === "right" ? 1 : 0;
+
+        const endX = x + (ship.length - 1) * dx;
+        const endY = y + (ship.length - 1) * dy;
+
+        if (x < 0 || y < 0 || endX >= 10 || endY >= 10) {
+            throw new Error("Ship placement out of bounds");
+        }
+
+        for (let i = 0; i < ship.length; i++) {
+            if (this.#grid[x + i * dx][y + i * dy].ship !== null) {
+                throw new Error("Ship overlaps with another ship");
+            }
+        }
+
+        for (let i = 0; i < ship.length; i++) {
+            this.#grid[x + i * dx][y + i * dy].ship = ship;
+        }
+
+        this.#ships.push(ship);
+    }
+
+
+    receiveAttack(x, y) {
+        const cell = this.#grid[x][y];
+        if (cell.isHit) return;
+
+        cell.isHit = true;
+
+        if (cell.ship !== null) {
+            cell.ship.hit();
+        }
+    }
+
+    allSunk() {
+        return (
+            this.#ships.length > 0 &&
+            this.#ships.every((ship) => ship.isSunk())
+        );
+    }
+}
+
+
+
