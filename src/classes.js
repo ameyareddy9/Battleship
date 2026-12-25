@@ -62,9 +62,13 @@ export class Gameboard {
     }
 
     getCell(x, y) {
-        const cell = this.#grid[x][y];
-        return { isHit: cell.isHit, hasShip: cell.ship !== null };
-    }
+    const cell = this.#grid[x][y];
+    return {
+        isHit: cell.isHit,
+        hasShip: cell.ship !== null,
+        isSunk: cell.ship !== null && cell.ship.isSunk(),
+    };
+}
 }
 
 export class Player {

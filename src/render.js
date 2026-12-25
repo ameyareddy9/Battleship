@@ -8,15 +8,19 @@ function renderBoard(boardElement, gameboard, showShips) {
             cell.dataset.x = x;
             cell.dataset.y = y;
 
-            const { isHit, hasShip } = gameboard.getCell(x, y);
+            const { isHit, hasShip, isSunk } = gameboard.getCell(x, y);
 
             if (isHit && hasShip) {
                 cell.classList.add("hit");
+                if (isSunk) {
+                    cell.classList.add("sunk");
+                }
             } else if (isHit && !hasShip) {
                 cell.classList.add("miss");
             } else if (showShips && hasShip) {
                 cell.classList.add("ship");
             }
+
 
             boardElement.appendChild(cell);
         }

@@ -19,3 +19,8 @@
 .cell.ship { background: #6b7280; }
 .cell.miss { background: #cbd5e1; }
 .cell.hit  { background: #ef4444; }
+.cell.hit.sunk {
+    border: 2px solid #7f1d1d;
+    background: #dc2626;
+}
+
