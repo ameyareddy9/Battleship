@@ -1,0 +1,156 @@
+/*!****************************!*\
+  !*** css ./src/styles.css ***!
+  \****************************/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Courier New", Courier, monospace;
+  background: #fdf6e3;
+  color: #111111;
+  min-height: 120vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  padding: 3rem 1rem;
+}
+
+#status {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111111;
+  background: #f4f1e6; /* pale by default */
+  padding: 0.7rem 1.4rem;
+  border: 3px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  text-align: center;
+}
+
+#status.win {
+  background: #ffe600; /* yellow only on win */
+}
+
+#controls {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  border: 3px solid #111111;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 3px 3px 0 #111111;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #00e5ff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111111;
+}
+
+button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+button:disabled {
+  background: #e5e5e5;
+  color: #777777;
+  border-color: #777777;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.boards {
+  display: flex;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #111111;
+  color: #fdf6e3;
+  padding: 0.25rem 0.75rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 36px);
+  grid-template-rows: repeat(10, 36px);
+  width: fit-content; /* prevents stretching across the screen */
+  gap: 0;
+  border: 4px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  background: #ffffff;
+}
+
+.cell {
+  border: 1px solid #111111;
+  background: #ffffff; /* white initially */
+  cursor: pointer;
+}
+
+.cell:hover:not(.hit):not(.miss) {
+  background: #ffe600;
+}
+
+.cell.ship {
+  background: #2f3e46;
+}
+
+.cell.miss {
+  background: #b8e8fc; /* light blue on miss */
+  cursor: default;
+}
+
+.cell.hit {
+  background: #ff2e4c;
+  cursor: default;
+}
+
+/* Remove only grid borders when the game is finished */
+.game-over .cell {
+  border-color: transparent;
+}
+
+.cell.hit.sunk {
+  background: #370303;
+  border-color: transparent;
+}
+
+/* Enemy sunk ship outline (bright green) */
+.cell.hit.sunk.sunk-top    { border-top: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-bottom { border-bottom: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-left   { border-left: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-right  { border-right: 4px solid #22ff05; }
+
+/* Player sunk ship outline (bright red) */
+#player-board .cell.hit.sunk.sunk-top    { border-top: 4px solid #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-bottom { border-bottom: 4px solid #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-left   { border-left: 4px solid #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-right  { border-right: 4px solid #ff1a1a; }
+

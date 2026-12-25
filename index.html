@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+    <title>Battleship</title>
+  </head>
+  <body>
+    <div id="controls">
+      <button id="rotate-btn">Direction: Right</button>
+      <button id="random-btn">Randomize My Ships</button>
+      <button id="start-btn" disabled>Start Game</button>
+    </div>
+    <p id="status">Place ship of length 5 (right)</p>
+    <div class="boards">
+      <div class="board-container">
+        <h2>Your Board</h2>
+        <div id="player-board" class="board"></div>
+      </div>
+      <div class="board-container">
+        <h2>Enemy Board</h2>
+        <div id="computer-board" class="board"></div>
+      </div>
+    </div>
+  </body>
+</html>
