@@ -17,8 +17,8 @@
   cursor: pointer;
 }
 
-.cell.ship { background: #6b7280; }
-.cell.miss { background: #cbd5e1; }
+.cell.ship { background: #937579; }
+.cell.miss { background: #8cb6ea; }
 .cell.hit  { background: #ef4444; }
 
 .cell.hit.sunk {

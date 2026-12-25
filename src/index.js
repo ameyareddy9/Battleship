@@ -131,7 +131,7 @@ computerBoardEl.addEventListener("click", (e) => {
     }
 
     // Computer's turn
-    computer.randomAttack(player.gameboard);
+    computer.intelligentAttack(player.gameboard);
 
     if (player.gameboard.allSunk()) {
         phase = "gameover";
