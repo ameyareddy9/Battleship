@@ -21,6 +21,8 @@ const computerBoardEl = document.getElementById("computer-board");
 const rotateBtn = document.getElementById("rotate-btn");
 const randomBtn = document.getElementById("random-btn");
 const startBtn = document.getElementById("start-btn");
+const statusEl = document.getElementById("status");
+const boardsEl = document.querySelector(".boards");
 
 function getPlacementMessage() {
     if (shipIndex >= FLEET_LENGTHS.length) {
@@ -77,7 +79,6 @@ playerBoardEl.addEventListener("click", (e) => {
     }
 });
 
-// 4. Start the game
 // 4. Start the game / Start New Game
 startBtn.addEventListener("click", () => {
     if (phase === "placing") {
@@ -104,10 +105,12 @@ startBtn.addEventListener("click", () => {
         startBtn.textContent = "Start Game";
         startBtn.disabled = true;
 
+        statusEl.classList.remove("win");
+        boardsEl.classList.remove("game-over");
+
         render(player, computer, getPlacementMessage());
     }
 });
-
 
 // 5. Attack loop on enemy board
 computerBoardEl.addEventListener("click", (e) => {
@@ -126,6 +129,8 @@ computerBoardEl.addEventListener("click", (e) => {
 
     if (computer.gameboard.allSunk()) {
         phase = "gameover";
+        statusEl.classList.add("win");
+        boardsEl.classList.add("game-over");
         render(player, computer, "You win! All enemy ships sunk.");
         return;
     }
@@ -135,6 +140,8 @@ computerBoardEl.addEventListener("click", (e) => {
 
     if (player.gameboard.allSunk()) {
         phase = "gameover";
+        statusEl.classList.add("win");
+        boardsEl.classList.add("game-over");
         render(player, computer, "Computer wins! All your ships sunk.");
         return;
     }
