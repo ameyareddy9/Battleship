@@ -62,13 +62,38 @@ export class Gameboard {
     }
 
     getCell(x, y) {
-    const cell = this.#grid[x][y];
-    return {
-        isHit: cell.isHit,
-        hasShip: cell.ship !== null,
-        isSunk: cell.ship !== null && cell.ship.isSunk(),
-    };
-}
+        const cell = this.#grid[x][y];
+        return { isHit: cell.isHit, hasShip: cell.ship !== null };
+    }
+
+    reset() {
+        this.#grid = Array.from({ length: 10 }, () =>
+            Array.from({ length: 10 }, () => ({ ship: null, isHit: false }))
+        );
+        this.#ships = [];
+    }
+
+    placeRandomly(lengths = [5, 4, 3, 3, 2]) {
+        this.reset();
+
+        for (const length of lengths) {
+            let placed = false;
+
+            while (!placed) {
+                const x = Math.floor(Math.random() * 10);
+                const y = Math.floor(Math.random() * 10);
+                const direction = Math.random() < 0.5 ? "right" : "down";
+
+                try {
+                    this.place(new Ship(length), x, y, direction);
+                    placed = true;
+                } catch {
+                    // Out of bounds or overlap — retry with a new random spot
+                }
+            }
+        }
+    }
+
 }
 
 export class Player {
