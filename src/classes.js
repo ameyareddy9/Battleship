@@ -62,14 +62,25 @@ export class Gameboard {
     }
 
     getCell(x, y) {
-    const cell = this.#grid[x][y];
-    return {
-        isHit: cell.isHit,
-        hasShip: cell.ship !== null,
-        isSunk: cell.ship !== null && cell.ship.isSunk(),
-    };
-}
+        const cell = this.#grid[x][y];
+        return {
+            isHit: cell.isHit,
+            hasShip: cell.ship !== null,
+            isSunk: cell.ship !== null && cell.ship.isSunk(),
+        };
+    }
 
+    getSunkEdges(x, y) {
+        const ship = this.#grid[x][y].ship;
+        if (!ship || !ship.isSunk()) return null;
+
+        return {
+            top: x === 0 || this.#grid[x - 1][y].ship !== ship,
+            bottom: x === 9 || this.#grid[x + 1][y].ship !== ship,
+            left: y === 0 || this.#grid[x][y - 1].ship !== ship,
+            right: y === 9 || this.#grid[x][y + 1].ship !== ship,
+        };
+    }
 
     reset() {
         this.#grid = Array.from({ length: 10 }, () =>

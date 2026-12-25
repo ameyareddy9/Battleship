@@ -14,7 +14,13 @@ function renderBoard(boardElement, gameboard, showShips) {
                 cell.classList.add("hit");
                 if (isSunk) {
                     cell.classList.add("sunk");
+                    const edges = gameboard.getSunkEdges(x, y);
+                    if (edges.top) cell.classList.add("sunk-top");
+                    if (edges.bottom) cell.classList.add("sunk-bottom");
+                    if (edges.left) cell.classList.add("sunk-left");
+                    if (edges.right) cell.classList.add("sunk-right");
                 }
+   
             } else if (isHit && !hasShip) {
                 cell.classList.add("miss");
             } else if (showShips && hasShip) {

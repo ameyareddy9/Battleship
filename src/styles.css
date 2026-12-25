@@ -7,10 +7,11 @@
   display: grid;
   grid-template-columns: repeat(10, 32px);
   grid-template-rows: repeat(10, 32px);
-  gap: 2px;
+  gap: 0;
 }
 
 .cell {
+  box-sizing: border-box;
   border: 1px solid #999;
   background: #e8f1f5;
   cursor: pointer;
@@ -19,18 +20,20 @@
 .cell.ship { background: #6b7280; }
 .cell.miss { background: #cbd5e1; }
 .cell.hit  { background: #ef4444; }
-.cell.hit.sunk {
-    border: 5px solid #22ff05;
-    background: #370303;
-}
 
 .cell.hit.sunk {
-  border: 5px solid #22ff05;
   background: #370303;
+  border-color: transparent;
 }
 
-#player-board .cell.hit.sunk {
-  border: 5px solid #ff1a1a;
-}
+/* Enemy sunk ship outline (vibrant green) */
+.cell.hit.sunk.sunk-top    { border-top: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-bottom { border-bottom: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-left   { border-left: 4px solid #22ff05; }
+.cell.hit.sunk.sunk-right  { border-right: 4px solid #22ff05; }
 
-
+/* Player sunk ship outline (vibrant red) */
+#player-board .cell.hit.sunk.sunk-top    { border-top-color: #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-bottom { border-bottom-color: #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-left   { border-left-color: #ff1a1a; }
+#player-board .cell.hit.sunk.sunk-right  { border-right-color: #ff1a1a; }
