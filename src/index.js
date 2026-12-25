@@ -78,16 +78,36 @@ playerBoardEl.addEventListener("click", (e) => {
 });
 
 // 4. Start the game
+// 4. Start the game / Start New Game
 startBtn.addEventListener("click", () => {
-    if (shipIndex < FLEET_LENGTHS.length) return;
+    if (phase === "placing") {
+        if (shipIndex < FLEET_LENGTHS.length) return;
 
-    phase = "playing";
-    rotateBtn.disabled = true;
-    randomBtn.disabled = true;
-    startBtn.disabled = true;
+        phase = "playing";
+        rotateBtn.disabled = true;
+        randomBtn.disabled = true;
+        startBtn.textContent = "Start New Game";
 
-    render(player, computer, "Game started! Attack the enemy board.");
+        render(player, computer, "Game started! Attack the enemy board.");
+    } else {
+        // Reset everything back to ship placement
+        player.gameboard.reset();
+        computer.gameboard.placeRandomly(FLEET_LENGTHS);
+
+        phase = "placing";
+        direction = "right";
+        shipIndex = 0;
+
+        rotateBtn.textContent = "Direction: Right";
+        rotateBtn.disabled = false;
+        randomBtn.disabled = false;
+        startBtn.textContent = "Start Game";
+        startBtn.disabled = true;
+
+        render(player, computer, getPlacementMessage());
+    }
 });
+
 
 // 5. Attack loop on enemy board
 computerBoardEl.addEventListener("click", (e) => {
