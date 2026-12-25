@@ -13,7 +13,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/ameyareddy9/Battleship/issues"
   },
@@ -23,7 +23,8 @@
     "@babel/preset-env": "^8.1.5",
     "babel-jest": "^30.5.2",
     "webpack": "^5.114.1",
-    "webpack-cli": "^7.3.3"
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
   },
   "dependencies": {
     "ansi-regex": "^6.6.0",

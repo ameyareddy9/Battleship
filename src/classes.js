@@ -43,7 +43,6 @@ export class Gameboard {
         this.#ships.push(ship);
     }
 
-
     receiveAttack(x, y) {
         const cell = this.#grid[x][y];
         if (cell.isHit) return;
